@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PitchAliya AI - The ultimate startup pitch roaster, booster, and slide deck visualizer. Get roasted in local Kochi slang and boosted in VC buzzwords.">
+    <title>PitchAliya AI | Level-Sanam Pitching</title>
+    <!-- Google Fonts: Space Grotesk for headings, Outfit for body, Syne for branding -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Google Material Symbols Outlined & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-container/30">
+    
+    <!-- Ambient Parallax Blobs -->
+    <div class="glow-blob glow-blob-accent top-[-10%] left-[-10%]"></div>
+    <div class="glow-blob glow-blob-cyan bottom-[-10%] right-[-10%]"></div>
+    <div class="glow-blob glow-blob-roast top-[30%] left-[40%]"></div>
+
+    <!-- Top Navigation Header -->
+    <header class="app-header fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-desktop py-base bg-surface/70 backdrop-blur-xl border-b border-white/10">
+        <div class="flex items-center gap-sm">
+            <span class="logo-icon text-primary-fixed-dim"><i class="fa-solid fa-fire-flame-curved"></i></span>
+            <h1 class="logo-text font-bold text-white">PitchAliya <span class="accent-text">AI</span></h1>
+        </div>
+        
+        <!-- Header Actions -->
+        <div class="flex items-center gap-md">
+            <div class="mode-badge flex items-center gap-sm bg-white/5 px-sm py-xs rounded-full border border-white/10" id="modeBadge">
+                <span class="badge-dot w-2 h-2 rounded-full bg-warning animate-pulse shadow-[0_0_8px_var(--clr-warning)]"></span>
+                <span class="text-xs font-label-caps tracking-widest text-primary-fixed-dim" id="modeText">Mock Mode</span>
+            </div>
+            <div class="flex gap-sm">
+                <button class="icon-btn material-symbols-outlined text-on-surface-variant hover:bg-white/5 p-xs rounded transition-colors" id="openSettingsBtn" aria-label="API Settings" title="Configure Gemini API Key">settings</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Menu (Desktop Only) -->
+    <aside class="app-sidebar fixed left-0 top-0 h-full w-64 hidden lg:flex flex-col pt-20 pb-base bg-surface-container-low/70 backdrop-blur-xl border-r border-white/10 z-40">
+        <div class="px-md py-lg">
+            <div class="flex items-center gap-sm mb-lg">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-clr-accent to-clr-roast flex items-center justify-center text-white font-bold">PA</div>
+                <div>
+                    <p class="text-on-surface font-bold text-sm">Level-Sanam Mode</p>
+                    <p class="text-on-surface-variant text-xs">Kochi Startup Hub</p>
+                </div>
+            </div>
+            <button class="w-full py-sm bg-primary-fixed text-on-primary-fixed font-bold rounded-lg flex items-center justify-center gap-sm hover:shadow-[0_0_20px_rgba(0,228,124,0.4)] transition-all active:scale-95 duration-200" id="newPitchBtn">
+                <span class="material-symbols-outlined">add</span>
+                New Pitch
+            </button>
+        </div>
+        <nav class="flex-1 px-sm">
+            <ul class="space-y-xs">
+                <li><a class="sidebar-link flex items-center gap-md px-md py-sm rounded-lg text-primary-fixed-dim border-r-2 border-primary-fixed-dim bg-white/5 active-sidebar-link" href="#" data-target-tab="tab-roast"><span class="material-symbols-outlined">bolt</span>Pitch Lab</a></li>
+                <li><a class="sidebar-link flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-all" href="#" data-target-tab="tab-boost"><span class="material-symbols-outlined">rocket_launch</span>VC Boost</a></li>
+                <li><a class="sidebar-link flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-all" href="#" data-target-tab="tab-slide"><span class="material-symbols-outlined">show_chart</span>Slide Deck</a></li>
+                <li><a class="sidebar-link flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-all" href="#" data-target-tab="tab-vibe"><span class="material-symbols-outlined">radar</span>Vibe Meter</a></li>
+                <li><a class="sidebar-link flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-all" href="#" id="sidebarSettingsBtn"><span class="material-symbols-outlined">tune</span>Settings</a></li>
+            </ul>
+        </nav>
+        <div class="px-sm pt-lg border-t border-white/5">
+            <ul class="space-y-xs">
+                <li><a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-white/5 transition-all" href="https://github.com" target="_blank"><span class="material-symbols-outlined">help</span>Support</a></li>
+            </ul>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-canvas lg:ml-64 pt-24 px-margin-mobile md:px-margin-desktop pb-xl min-h-screen">
+        <div class="max-w-[1440px] mx-auto">
+            <!-- Bento Layout Grid -->
+            <div class="grid grid-cols-1 xl:grid-cols-12 gap-lg">
+                
+                <!-- Left Panel: The Pitch Lab form -->
+                <section class="xl:col-span-5 flex flex-col gap-md">
+                    <div class="glass-card neon-border-primary rounded-xl p-md">
+                        <header class="mb-lg">
+                            <h2 class="font-headline-md text-headline-md text-primary-fixed-dim mb-xs flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-primary-fixed-dim">bolt</span>
+                                The Pitch Lab
+                            </h2>
+                            <p class="text-on-surface-variant text-sm">Feed your startup idea. Sarcasm & VC funding templates loaded.</p>
+                        </header>
+                        
+                        <form id="pitchForm" class="space-y-lg">
+                            <div class="space-y-xs">
+                                <label for="startupName" class="text-xs font-label-caps text-on-surface-variant tracking-widest px-xs">Startup Name</label>
+                                <input class="w-full bg-black/30 border border-white/10 rounded-lg p-sm text-on-surface focus:outline-none focus:border-secondary-fixed transition-all placeholder:text-on-surface-variant/40" id="startupName" placeholder="e.g. ChaiLogic AI" type="text" required autocomplete="off"/>
+                            </div>
+                            <div class="space-y-xs">
+                                <label for="startupCategory" class="text-xs font-label-caps text-on-surface-variant tracking-widest px-xs">Category</label>
+                                <select class="w-full bg-black/30 border border-white/10 rounded-lg p-sm text-on-surface focus:outline-none focus:border-secondary-fixed transition-all appearance-none" id="startupCategory">
+                                    <option value="AI & SaaS">Artificial Intelligence / SaaS</option>
+                                    <option value="Agriculture & Agritech">Agritech (Kera Vibe)</option>
+                                    <option value="Food & Beverages">Food Tech (Thattukada scenes)</option>
+                                    <option value="Fintech">Fintech (Money Scenes)</option>
+                                    <option value="E-commerce & Logistics">E-commerce / Logistics</option>
+                                    <option value="Hardware & IoT">Hardware / IoT</option>
+                                    <option value="Healthcare & Biotech">Healthcare / Biotech</option>
+                                    <option value="Other Weird Ideas">Other Weird Ideas</option>
+                                </select>
+                            </div>
+                            <div class="space-y-xs">
+                                <label for="pitchIdea" class="text-xs font-label-caps text-on-surface-variant tracking-widest px-xs">One-line Idea</label>
+                                <textarea class="w-full bg-black/30 border border-white/10 rounded-lg p-sm text-on-surface focus:outline-none focus:border-secondary-fixed transition-all placeholder:text-on-surface-variant/40 resize-none" id="pitchIdea" placeholder="Explain your saanam in simple words..." rows="3" required></textarea>
+                            </div>
+                            <div class="space-y-sm">
+                                <label class="text-xs font-label-caps text-on-surface-variant tracking-widest px-xs">Tone Selection</label>
+                                <div class="grid grid-cols-3 gap-xs">
+                                    <label class="flex flex-col items-center gap-xs p-sm rounded-lg border border-white/10 bg-black/20 cursor-pointer hover:bg-white/5 transition-all has-[:checked]:border-primary-fixed-dim has-[:checked]:bg-primary-fixed-dim/10">
+                                        <input checked="" class="hidden" name="vibeTone" type="radio" value="kochi"/>
+                                        <span class="text-xs font-bold">Kochi Slang</span>
+                                    </label>
+                                    <label class="flex flex-col items-center gap-xs p-sm rounded-lg border border-white/10 bg-black/20 cursor-pointer hover:bg-white/5 transition-all has-[:checked]:border-primary-fixed-dim has-[:checked]:bg-primary-fixed-dim/10">
+                                        <input class="hidden" name="vibeTone" type="radio" value="corporate"/>
+                                        <span class="text-xs font-bold">Corporate</span>
+                                    </label>
+                                    <label class="flex flex-col items-center gap-xs p-sm rounded-lg border border-white/10 bg-black/20 cursor-pointer hover:bg-white/5 transition-all has-[:checked]:border-primary-fixed-dim has-[:checked]:bg-primary-fixed-dim/10">
+                                        <input class="hidden" name="vibeTone" type="radio" value="mix"/>
+                                        <span class="text-xs font-bold">Poly Mix</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <button class="w-full py-md bg-gradient-to-r from-primary-fixed-dim to-secondary-fixed-dim text-on-primary-fixed font-bold rounded-xl text-lg flex items-center justify-center gap-sm hover:brightness-110 active:scale-95 transition-all shadow-lg" type="submit" id="submitBtn">
+                                <span class="btn-text flex items-center gap-sm">
+                                    <span class="material-symbols-outlined">auto_fix_high</span>
+                                    Generate Scene
+                                </span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- AI Status Badge -->
+                    <div class="flex items-center justify-between p-sm glass-card rounded-full px-md border-white/10">
+                        <div class="flex items-center gap-xs">
+                            <span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+                            <span class="text-xs font-label-caps text-secondary-fixed">System Health: Optimal</span>
+                        </div>
+                        <span class="text-[10px] text-on-surface-variant uppercase tracking-tighter" id="systemLatency">Latency: 24ms</span>
+                    </div>
+                </section>
+
+                <!-- Right Panel: Results Tabbed Interface & Cards -->
+                <section class="xl:col-span-7 space-y-lg">
+                    
+                    <!-- Welcome State (Empty Screen) -->
+                    <div class="empty-state glass-card p-xl flex flex-col items-center justify-center text-center gap-md" id="emptyState">
+                        <div class="empty-icon"><i class="fa-solid fa-face-laugh-wink"></i></div>
+                        <h3 class="text-2xl font-bold text-white">Ready for the Roast?</h3>
+                        <p class="text-on-surface-variant max-w-md">Feed your startup idea on the left. We'll roast you in Kochi slang (Aliya mode) and construct a high-sounding elevator pitch for VCs.</p>
+                        
+                        <div class="quick-examples mt-md">
+                            <span class="example-title text-xs font-label-caps text-on-surface-variant block mb-sm">Try these quick ideas:</span>
+                            <div class="example-tags flex flex-wrap gap-xs justify-center">
+                                <button class="example-tag" data-name="KeraFly" data-cat="Agriculture & Agritech" data-idea="Autonomous drone-based coconut picker using AI vision.">KeraFly 🥥</button>
+                                <button class="example-tag" data-name="Thattukada.io" data-cat="Food & Beverages" data-idea="Cloud kitchens serving midnight Kappa and Boti via instant delivery.">Thattukada.io 🍲</button>
+                                <button class="example-tag" data-name="PayAliya" data-cat="Fintech" data-idea="Split-wise app with local integration to settle tea shop debts.">PayAliya 💸</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Main Output Dashboard Area -->
+                    <div class="dashboard-area hidden space-y-lg" id="dashboardArea">
+                        
+                        <!-- Tabs Card Container -->
+                        <div class="glass-card rounded-xl overflow-hidden border-white/10">
+                            <!-- Custom Tabs -->
+                            <div class="flex border-b border-white/10 overflow-x-auto scrollbar-hide">
+                                <button class="tab-btn px-md py-md flex items-center gap-xs text-sm font-bold active active-tab transition-all" data-tab="tab-roast">
+                                    <span class="material-symbols-outlined text-sm">local_fire_department</span> Kochi Roast
+                                </button>
+                                <button class="tab-btn px-md py-md flex items-center gap-xs text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all" data-tab="tab-boost">
+                                    <span class="material-symbols-outlined text-sm">trending_up</span> VC Boost
+                                </button>
+                                <button class="tab-btn px-md py-md flex items-center gap-xs text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all" data-tab="tab-slide">
+                                    <span class="material-symbols-outlined text-sm">show_chart</span> Slide Preview
+                                </button>
+                                <button class="tab-btn px-md py-md flex items-center gap-xs text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all" data-tab="tab-vibe">
+                                    <span class="material-symbols-outlined text-sm">radar</span> Vibe Meter
+                                </button>
+                            </div>
+
+                            <!-- Tab Contents -->
+                            <div class="p-md min-h-[350px]">
+                                
+                                <!-- Kochi Roast Tab -->
+                                <div class="tab-content active" id="tab-roast">
+                                    <div class="bg-gradient-to-br from-error/10 to-transparent border border-error/30 p-lg rounded-xl space-y-lg border-roast">
+                                        <div class="flex items-center gap-sm">
+                                            <span class="p-xs bg-error/20 rounded-full text-error material-symbols-outlined">warning</span>
+                                            <h3 class="text-lg font-bold text-error">Status: Scene aanu aliya!</h3>
+                                        </div>
+                                        <div class="space-y-md italic text-body-lg" id="roastOutput">
+                                            <!-- AI generated roast text -->
+                                        </div>
+                                        <div class="pt-md border-t border-error/20 flex flex-wrap gap-xs">
+                                            <button class="action-btn copy-btn text-xs text-error" data-target="roastOutput">
+                                                <i class="fa-regular fa-copy"></i> Copy Roast
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- VC Boost Tab -->
+                                <div class="tab-content" id="tab-boost">
+                                    <div class="bg-gradient-to-br from-primary-fixed/10 to-transparent border border-primary-fixed/30 p-lg rounded-xl space-y-lg border-boost">
+                                        <h3 class="text-lg font-bold text-primary-fixed-dim">Institutional Pitch Deck v2.0</h3>
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+                                            <div class="p-sm bg-white/5 border border-white/10 rounded-lg">
+                                                <p class="text-xs font-label-caps text-on-surface-variant mb-xs">Buzzword Index</p>
+                                                <p class="text-sm font-bold text-on-surface">Synergistic Neural LLM Layer</p>
+                                            </div>
+                                            <div class="p-sm bg-white/5 border border-white/10 rounded-lg">
+                                                <p class="text-xs font-label-caps text-on-surface-variant mb-xs">TAM Projection</p>
+                                                <p class="text-sm font-bold text-on-surface">$14B by FY 2028</p>
+                                            </div>
+                                        </div>
+                                        <p class="text-on-surface leading-relaxed" id="boostOutput">
+                                            <!-- AI generated VC boost pitch -->
+                                        </p>
+                                        <div class="pt-md border-t border-white/10 flex flex-wrap gap-xs">
+                                            <button class="action-btn copy-btn text-xs text-primary-fixed-dim" data-target="boostOutput">
+                                                <i class="fa-regular fa-copy"></i> Copy Boost Pitch
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Slide Preview Tab -->
+                                <div class="tab-content" id="tab-slide">
+                                    <div class="slide-workspace flex flex-col items-center gap-md">
+                                        <!-- Aspect Ratio 16:9 Pitch Slide Card -->
+                                        <div class="pitch-slide-preview w-full aspect-video glass-card rounded-xl border-white/20 p-lg relative overflow-hidden flex flex-col justify-between" id="pitchSlideCard">
+                                            <div class="slide-glow"></div>
+                                            <div class="absolute top-0 right-0 p-md opacity-20">
+                                                <span class="material-symbols-outlined text-6xl">analytics</span>
+                                            </div>
+                                            <div class="slide-header">
+                                                <span class="slide-badge" id="slideCategory">SaaS / AI</span>
+                                                <span class="slide-watermark">CONFIDENTIAL • PITCH DECK v1.0</span>
+                                            </div>
+                                            <div class="slide-content">
+                                                <h2 class="slide-title text-4xl font-headline-lg text-white" id="slideTitle">The Tech Divide</h2>
+                                                <p class="slide-tagline text-secondary-fixed text-sm mb-sm" id="slideTagline">Centralized 'Scene' management via PitchAliya's proprietary core.</p>
+                                                
+                                                <div class="slide-grid grid grid-cols-2 gap-lg border-t border-white/10 pt-sm">
+                                                    <div>
+                                                        <p class="text-on-surface-variant text-xs mb-xs uppercase font-label-caps">THE PROBLEM</p>
+                                                        <p class="text-xs" id="slideProblem">Fragmented AI implementation in local ecosystems leads to 40% inefficiency.</p>
+                                                    </div>
+                                                    <div>
+                                                        <p class="text-secondary-fixed text-xs mb-xs uppercase font-label-caps">OUR SOLUTION</p>
+                                                        <p class="text-xs" id="slideSolution">Centralized 'Scene' management via PitchAliya's proprietary core.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="slide-footer flex justify-between items-center text-[10px] text-on-surface-variant mt-sm">
+                                                <span class="slide-author" id="slideNameAuthor">KeraFresh Inc.</span>
+                                                <span>PitchAliya AI Engine</span>
+                                            </div>
+                                        </div>
+                                        <!-- Actions -->
+                                        <div class="slide-actions w-full flex justify-end">
+                                            <button class="action-btn download-btn py-sm bg-clr-accent text-white font-bold rounded-lg" id="downloadSlideBtn">
+                                                <span class="material-symbols-outlined">download</span> Download Slide PNG
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Vibe Meter Tab -->
+                                <div class="tab-content" id="tab-vibe">
+                                    <div class="flex flex-col items-center justify-center py-lg vibe-checker-body">
+                                        <div class="vibe-gauge-container relative w-48 h-48 flex items-center justify-center">
+                                            <svg class="vibe-gauge w-full h-full -rotate-90" viewBox="0 0 120 120">
+                                                <circle class="gauge-bg text-white/5" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-width="8"></circle>
+                                                <circle class="gauge-fill text-primary-fixed-dim neon-glow-primary transition-all duration-1000" id="gaugeFill" cx="60" cy="60" fill="transparent" r="50" stroke="currentColor" stroke-dasharray="314.16" stroke-dashoffset="314.16" stroke-width="8"></circle>
+                                            </svg>
+                                            <div class="gauge-value absolute inset-0 flex flex-col items-center justify-center">
+                                                <span class="text-3xl font-display-xl text-primary-fixed-dim" id="gaugeValue">0%</span>
+                                                <span class="text-[9px] font-label-caps text-on-surface-variant">Funding Prob.</span>
+                                            </div>
+                                        </div>
+                                        <div class="vibe-verdict-container mt-lg text-center">
+                                            <h4 class="vibe-rating-title text-lg font-bold text-white mb-xs" id="vibeRatingTitle">Absolute Scene!</h4>
+                                            <p class="vibe-rating-desc text-on-surface-variant text-sm" id="vibeRatingDesc">Vibe Check: This pitch is certified Poly Saanam.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Meme Generator & Support Grid (Stitch Bento Extension) -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                            <!-- Meme Gen Card -->
+                            <div class="glass-card rounded-xl p-md border-secondary-fixed/20 flex flex-col justify-between">
+                                <h3 class="font-bold text-secondary-fixed mb-md flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-sm">mood</span> Meme Generator
+                                </h3>
+                                <div class="meme-workspace flex flex-col items-center gap-md">
+                                    <div class="meme-preview-card relative rounded-lg overflow-hidden border border-white/10 group w-full" id="memeCard">
+                                        <img class="w-full aspect-square object-cover opacity-80 transition-all duration-700" id="memeImage" src="images/meme_confused.png" alt="Meme Template"/>
+                                        <div class="meme-text meme-text-top absolute top-4 left-4 right-4 text-center font-bold drop-shadow-lg text-xl" id="memeTextTop">ME: EXPLAINING MY STARTUP</div>
+                                        <div class="meme-text meme-text-bottom absolute bottom-4 left-4 right-4 text-center font-bold text-primary-fixed-dim drop-shadow-lg text-xl uppercase" id="memeTextBottom">THEM: "BRO, ENTHA SCENE?"</div>
+                                    </div>
+                                    <div class="meme-actions w-full flex justify-end">
+                                        <button class="action-btn download-btn py-xs bg-clr-cyan text-white font-bold rounded-lg" id="downloadMemeBtn">
+                                            <span class="material-symbols-outlined">download</span> Download Meme PNG
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Mini Cards / Pulse Stream Grid -->
+                            <div class="flex flex-col gap-md">
+                                <div class="glass-card rounded-xl p-md flex-1 flex flex-col justify-center border-white/10 min-h-[150px]">
+                                    <span class="text-xs font-label-caps text-on-surface-variant mb-xs">Active Streams</span>
+                                    <div class="flex items-end gap-base h-16 mt-sm">
+                                        <div class="bar-item flex-1 bg-primary-fixed/20 h-1/2 rounded-t-xs animate-pulse"></div>
+                                        <div class="bar-item flex-1 bg-primary-fixed/40 h-3/4 rounded-t-xs animate-pulse animation-delay-150"></div>
+                                        <div class="bar-item flex-1 bg-primary-fixed/60 h-full rounded-t-xs animate-pulse animation-delay-300"></div>
+                                        <div class="bar-item flex-1 bg-primary-fixed/40 h-2/3 rounded-t-xs animate-pulse animation-delay-450"></div>
+                                        <div class="bar-item flex-1 bg-primary-fixed/20 h-1/3 rounded-t-xs animate-pulse animation-delay-600"></div>
+                                    </div>
+                                    <p class="mt-md text-sm font-bold text-primary-fixed-dim" id="neuralProcessingText">Neural Engine Idle</p>
+                                </div>
+                                <div class="glass-card rounded-xl p-md border-white/10 hover:border-secondary-fixed/40 transition-colors cursor-pointer" id="linkedinExportCard">
+                                    <div class="flex justify-between items-start mb-sm">
+                                        <span class="material-symbols-outlined text-secondary-fixed">share</span>
+                                        <span class="text-[10px] text-on-surface-variant font-bold">READY</span>
+                                    </div>
+                                    <p class="text-sm font-bold">Export Pitch to LinkedIn</p>
+                                    <p class="text-xs text-on-surface-variant mt-xs">Auto-format for tech influencers.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+                
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="lg:hidden fixed bottom-0 left-0 w-full bg-surface-container-low/90 backdrop-blur-xl border-t border-white/10 px-md py-sm flex justify-around items-center z-50">
+        <button class="flex flex-col items-center gap-xs text-primary-fixed-dim mobile-nav-btn" data-target-tab="tab-roast">
+            <span class="material-symbols-outlined">bolt</span>
+            <span class="text-[10px] font-label-caps">Lab</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant mobile-nav-btn" data-target-tab="tab-boost">
+            <span class="material-symbols-outlined">rocket_launch</span>
+            <span class="text-[10px] font-label-caps">VC</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant mobile-nav-btn" data-target-tab="tab-vibe">
+            <span class="material-symbols-outlined">radar</span>
+            <span class="text-[10px] font-label-caps">Vibe</span>
+        </button>
+        <button class="flex flex-col items-center gap-xs text-on-surface-variant" id="mobileSettingsBtn">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="text-[10px] font-label-caps">Settings</span>
+        </button>
+    </nav>
+
+    <!-- API Key Settings Modal -->
+    <div class="modal-backdrop hidden" id="settingsModal">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-key"></i> Gemini API Settings</h3>
+                <button class="close-btn" id="closeSettingsBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>By default, PitchAliya runs in **Mock Mode** using funny built-in templates. To generate real, tailored custom roasts, paste your Gemini API Key below.</p>
+                <div class="info-alert">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Your API key is saved only in your local browser `localStorage` and sent directly to Google. It never leaves your machine.</span>
+                </div>
+                <div class="form-group" style="margin-top: 1.5rem;">
+                    <label for="apiKeyInput" style="font-size: 0.85rem; font-weight: 600; display: block; margin-bottom: 0.5rem;">Gemini API Key</label>
+                    <input type="password" id="apiKeyInput" placeholder="AIzaSy..." style="width:100%; background:rgba(0,0,0,0.2); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:0.75rem 1rem; color:white; outline:none;">
+                </div>
+                <div class="key-help">
+                    <span>Don't have a key? Get a free key at <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer">Google AI Studio <i class="fa-solid fa-arrow-up-right-from-square"></i></a></span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="action-btn secondary" id="clearKeyBtn">Remove Key</button>
+                <button class="action-btn primary" id="saveKeyBtn">Save API Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HTML2Canvas Library for slide export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Main JS Application -->
+    <script src="app.js"></script>
+</body>
+</html>

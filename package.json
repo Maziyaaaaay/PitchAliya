@@ -1,0 +1,12 @@
+{
+  "name": "pitchaliya-ai-dashboard",
+  "version": "1.0.0",
+  "description": "PitchAliya AI Startup Pitch Roaster and Dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
